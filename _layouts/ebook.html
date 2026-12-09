@@ -6,12 +6,13 @@ layout: default
 <div class="wrap page">
 <p class="crumb"><a href="{{ '/' | relative_url }}">E-books</a> › {{ page.category }}</p>
 <article class="prod">
-  <div class="prod-cover">{% if page.cover %}<img src="{{ page.cover | relative_url }}" width="600" height="800" alt="Capa do e-book {{ page.title | escape }}">{% else %}<div class="bk-ph">Capa em breve</div>{% endif %}</div>
+  <div class="prod-cover">{% if page.cover %}<img class="{% if page.cover_fit == 'contain' %}fit-contain{% endif %}" src="{{ page.cover | relative_url }}" width="600" height="800" alt="Capa do e-book {{ page.title | escape }}">{% else %}<div class="bk-ph">Capa em breve</div>{% endif %}</div>
   <div>
     <h1>{{ page.title }}</h1>
     {% if page.subtitle %}<p class="prod-sub">{{ page.subtitle }}</p>{% endif %}
     <div class="prod-meta">
       {% if page.category %}<span class="tag">{{ page.category }}</span>{% endif %}
+      {% if page.level %}<span class="tag">Nível {{ page.level }}</span>{% endif %}
       {% if page.pages %}<span class="tag">{{ page.pages }} páginas</span>{% endif %}
       {% if page.format %}<span class="tag">{{ page.format }}</span>{% endif %}
     </div>

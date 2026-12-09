@@ -44,7 +44,7 @@ function initRelated(rel){getCatalog().then(function(cat){var self=rel.dataset.s
 var all=Object.keys(cat).map(function(k){return cat[k]}).filter(function(b){return b.slug!==self});
 all.sort(function(a,b){return ((a.category===c?0:1)-(b.category===c?0:1))||(a.order-b.order)});
 var pick=all.slice(0,4);if(!pick.length)return;
-document.getElementById('relgrid').innerHTML=pick.map(function(b){return '<div class="bk"><a class="bk-cover" href="'+esc(b.url)+'">'+(b.cover?'<img src="'+esc(b.cover)+'" width="600" height="800" alt="Capa do e-book '+esc(b.title)+'" loading="lazy">':'<span class="bk-ph">'+esc(b.title)+'</span>')+'</a><div class="bk-body"><span class="bk-cat">'+esc(b.category)+'</span><h3><a href="'+esc(b.url)+'">'+esc(b.title)+'</a></h3></div></div>'}).join('');
+document.getElementById('relgrid').innerHTML=pick.map(function(b){return '<div class="bk"><a class="bk-cover" href="'+esc(b.url)+'">'+(b.cover?'<img class="'+(b.cover_fit==='contain'?'fit-contain':'')+'" src="'+esc(b.cover)+'" width="600" height="800" alt="Capa do e-book '+esc(b.title)+'" loading="lazy">':'<span class="bk-ph">'+esc(b.title)+'</span>')+'</a><div class="bk-body"><span class="bk-cat">'+esc(b.category)+'</span><h3><a href="'+esc(b.url)+'">'+esc(b.title)+'</a></h3></div></div>'}).join('');
 rel.hidden=false})}
 function initCatalog(grid){
 var cards=[].slice.call(grid.children),q='',cat='All',sort='featured',qi=document.getElementById('q'),sel=document.getElementById('sort'),cnt=document.getElementById('count'),empty=document.getElementById('empty'),chips=document.querySelectorAll('.chip');

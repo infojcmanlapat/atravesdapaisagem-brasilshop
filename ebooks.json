@@ -24,7 +24,9 @@ layout: null
       "featured": {% if e.featured %}true{% else %}false{% endif %},
       "order": {{ e.order | default: 999 | plus: 0 }},
       "url": {{ e.url | prepend: root | jsonify }},
-      "cover": {% if e.cover %}{{ e.cover | prepend: root | jsonify }}{% else %}null{% endif %}
+      "cover": {% if e.cover_card %}{{ e.cover_card | prepend: root | jsonify }}{% elsif e.cover %}{{ e.cover | prepend: root | jsonify }}{% else %}null{% endif %},
+      "cover_fit": {{ e.cover_fit | default: "cover" | jsonify }},
+      "coming_soon": {% if e.coming_soon %}true{% else %}false{% endif %}
     }{% unless forloop.last %},{% endunless %}
 {%- endfor %}
   ]

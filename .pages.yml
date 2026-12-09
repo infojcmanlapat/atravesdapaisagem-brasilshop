@@ -44,7 +44,7 @@ content:
         type: number
       - name: category
         label: Categoria
-        description: "Usada nos filtros da loja. Escreva sempre igual (por exemplo Sul, Sudeste, Nordeste, Norte)."
+        description: "Usada nos filtros da loja. Escreva sempre igual. Leitores: Sul, Sudeste, Nordeste, Norte. Série «Português Através da Paisagem» (Elena): Fundamentos (A1–A2), Intermediário (B1), Avançado (B2–C1), Vivendo no Brasil, CELPE-Bras e Cidadania."
         type: string
         required: true
       - name: short
@@ -58,6 +58,15 @@ content:
       - name: format
         label: Formato (opcional)
         description: "Por exemplo: PDF · A4"
+        type: string
+      - name: coming_soon
+        label: Selo «Em breve» na capa
+        description: "Mostra um pequeno selo «Em breve» sobre a capa do cartão."
+        type: boolean
+        default: false
+      - name: level
+        label: Nível (opcional)
+        description: "Por exemplo: A1"
         type: string
       - name: featured
         label: Destaque
