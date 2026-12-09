@@ -1,0 +1,46 @@
+---
+layout: default
+title: Finalizar compra
+---
+{%- assign cfg = site.data.config -%}
+<div class="wrap page"><h1 class="hf">Finalizar compra</h1>
+<div class="co" id="checkoutpage"><div>
+<section class="paybox" aria-labelledby="payh">
+<h2 class="hf" id="payh">Pagamento</h2>
+<p class="paylead">Escolha PayPal ou Wise, envie o valor exato e anexe o comprovante abaixo. Se estiver pagando neste celular, salve o QR primeiro (quando houver) e envie a imagem pelo app.</p>
+<div class="paymethods" role="tablist" aria-label="Forma de pagamento">{% for m in cfg.payment_methods %}<button type="button" class="paymethod" role="tab" id="tab-{{ m.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="payqr" data-method="{{ m.id }}" data-label="{{ m.label }}" data-qr="{% if m.qr_image != blank %}{{ m.qr_image | relative_url }}{% endif %}" data-note="{{ m.note | escape }}" data-download="brasilshop-{{ m.id }}-qr{% if m.qr_image contains '.png' %}.png{% else %}.jpg{% endif %}" data-open-url="{{ m.open_url }}" data-open-label="{{ m.open_label }}">{{ m.label }}</button>{% endfor %}</div>
+<div class="paygrid">
+<div class="qrwrap"><img class="pay-qr" id="payqr" src="" alt="" width="600" height="600" hidden><div class="qr-soon" id="qrsoon"><span class="hf plain">Em breve</span><p>Os dados para pagar com este método ainda não foram divulgados.</p></div><div class="qr-actions"><a class="save-qr" id="saveqr" href="#" download hidden>Salvar QR</a><a class="open-pay" id="openpay" href="#" target="_blank" rel="noopener noreferrer" hidden>Abrir</a></div></div>
+<div class="payrows">
+<div class="payrow"><span>Valor a enviar</span><strong id="oamt">—</strong></div>
+<div class="payrow"><span>Referência do pedido</span><strong class="ref" id="oref">—</strong></div>
+<p class="note">Se puder, escreva a referência do pedido na mensagem do pagamento para conseguirmos identificá-lo.</p>
+<p class="note" id="paynote"></p>
+</div></div>
+</section>
+<form id="coform" method="POST" action="{{ cfg.form_endpoint }}" enctype="multipart/form-data" autocomplete="on">
+<input type="hidden" name="_subject" id="fosub" value="Novo pedido de e-book">
+<input type="hidden" name="_next" value="{{ '/checkout/obrigado/' | absolute_url }}">
+<input type="hidden" name="_replyto" id="foreply" value="">
+<input type="hidden" name="order_reference" id="foref" value="">
+<input type="hidden" name="order_total" id="fotot" value="">
+<input type="hidden" name="order_items" id="foitems" value="">
+<input type="hidden" name="payment_method" id="fomethod" value="">
+<input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+<h2 class="hf plain" style="font-size:30px;margin:6px 0 10px;padding:0">Seus dados</h2>
+<p class="note" style="margin-top:0;margin-bottom:14px">Usamos este e-mail para enviar o link do download depois de confirmar o pagamento.</p>
+<div class="f"><label for="nm">Nome completo</label><input id="nm" name="name" type="text" autocomplete="name" required placeholder="Maria da Silva"></div>
+<div class="f"><label for="em">E-mail para receber o link</label><input id="em" name="email" type="email" autocomplete="email" required placeholder="voce@exemplo.com"></div>
+<div class="f"><label for="em2">Confirme o e-mail</label><input id="em2" type="email" autocomplete="email" required placeholder="voce@exemplo.com"><p class="err" id="em2err" hidden>Os e-mails não são iguais</p></div>
+<div class="f"><label for="mob">Número de celular</label><input id="mob" name="mobile" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+55 11 91234-5678"><p class="note" style="margin-top:6px">Com código do país (+55, +1, +63…). Números brasileiros com DDD também servem.</p><p class="err" id="moberr" hidden></p></div>
+<div class="f">
+<label for="slip">Envie o comprovante do pagamento</label>
+<p class="note" style="margin-top:0;margin-bottom:8px">JPG, PNG ou WebP, até 5 MB.</p>
+<input id="slip" name="attachment" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required>
+<div id="slipprev" class="slipprev" hidden></div>
+<p class="err" id="sliperr" hidden></p>
+</div>
+<button class="ibtn ibtn-y" type="submit" id="pay" disabled aria-describedby="payn">Concluir pedido</button>
+<p class="note" id="payn" style="margin-top:10px">O botão só é liberado quando o método de pagamento estiver disponível e nome, os dois e-mails (iguais), celular e comprovante estiverem preenchidos. O pedido e o comprovante seguem por e-mail para a loja, e você recebe o link depois da verificação do pagamento. Dúvidas? <a href="mailto:{{ cfg.contact_email }}" style="text-decoration:underline">{{ cfg.contact_email }}</a></p>
+<p class="ok" id="coMsg" role="status" hidden></p></form></div>
+<aside class="sum" style="margin-top:0;padding:0;overflow:hidden"><h2 class="hf plain" style="font-size:28px;padding:16px 16px 4px">Seu pedido</h2><div id="osum"></div><p class="note" style="padding:0 16px 16px"><a href="{{ '/carrinho/' | relative_url }}" style="text-decoration:underline">Editar carrinho</a></p></aside></div></div>

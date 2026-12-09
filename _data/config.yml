@@ -1,0 +1,38 @@
+# All shop settings live here: payment methods, QR images, currency and the order email.
+# Paths that start with / are inside this repo (served from the site root).
+shop_name: E-books Através da Paisagem
+main_site: https://brasil.jcmsite.com
+
+# Keep the shop out of search engines until it is ready (robots meta tag + robots.txt).
+noindex: true
+
+# Where orders are emailed (FormSubmit). brasil@jcmsite.com has NOT been activated for this form:
+# FormSubmit asks the recipient to confirm on the first real submission. No test orders were sent.
+order_email: brasil@jcmsite.com
+contact_email: brasil@jcmsite.com
+form_endpoint: https://formsubmit.co/brasil@jcmsite.com
+
+currency:
+  code: BRL
+  symbol: "R$"
+  locale: pt-BR      # number formatting, e.g. R$ 1.299
+order_prefix: BRS    # order reference looks like BRS-20261209-AB3K
+timezone: Asia/Manila
+
+# Payment methods. A method with neither qr_image nor open_url shows «Em breve» and cannot be used.
+# To turn one on, set qr_image (a file under /img/ or a full https URL) and/or open_url (a payment link).
+payment_methods:
+  - id: paypal
+    label: PayPal
+    qr_image: /img/paypal-qr.png     # same PayPal QR as the Mansa Realty store (confirmed by JC)
+    open_url: https://www.paypal.com/qrcodes/p2pqrc/JNJULPV8A9B8J
+    open_label: Abrir no PayPal
+    note: Leia o QR com o app do PayPal ou toque em Abrir no PayPal.
+    account_name: ""
+  - id: wise
+    label: Wise
+    qr_image: ""          # e.g. /img/wise-qr.png once supplied
+    open_url: ""          # e.g. a Wise payment link
+    open_label: Abrir no Wise
+    note: Pague pelo app ou site do Wise.
+    account_name: ""

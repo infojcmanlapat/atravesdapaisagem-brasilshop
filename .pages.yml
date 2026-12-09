@@ -1,0 +1,74 @@
+# Pages CMS (https://app.pagescms.org) — editor for the E-books store (brasilshop.jcmsite.com).
+# Every save is a commit to main; GitHub Pages rebuilds the site in about 1–2 minutes.
+# Shop settings (payments, QR images, currency, order email) are NOT edited here: see _data/config.yml.
+media:
+  input: media
+  output: /media
+  categories: [image]
+  rename: safe
+  maxsize: 8MB
+
+content:
+  - name: ebooks
+    label: E-books
+    icon: Book02
+    type: collection
+    path: _ebooks
+    filename: "{primary}.md"
+    view:
+      fields: [title, category, price, featured, order]
+      primary: title
+      default: { sort: order, order: asc }
+    create: { label: Novo e-book }
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: slug
+        label: Endereço da página (slug)
+        description: "Só letras minúsculas sem acento, números e hífens, por exemplo `um-dia-em-floripa`. Vira o endereço `/e-book/<slug>/`. Não mude depois de publicar."
+        type: string
+        required: true
+        pattern: { regex: "^[a-z0-9]+(-[a-z0-9]+)*$", message: "Use só letras minúsculas sem acento, números e hífens." }
+      - name: subtitle
+        label: Subtítulo (opcional)
+        type: string
+      - name: cover
+        label: Capa
+        description: "Imagem vertical, de preferência 600 × 800 px (proporção 3:4)."
+        type: image
+      - name: price
+        label: Preço (R$)
+        description: "Deixe vazio para mostrar «Em breve» e bloquear a compra deste e-book."
+        type: number
+      - name: category
+        label: Categoria
+        description: "Usada nos filtros da loja. Escreva sempre igual (por exemplo Sul, Sudeste, Nordeste, Norte)."
+        type: string
+        required: true
+      - name: short
+        label: Descrição curta
+        description: "1–2 frases. Aparece na busca, nos cartões e na página inicial do site."
+        type: text
+        required: true
+      - name: pages
+        label: Páginas (opcional)
+        type: number
+      - name: format
+        label: Formato (opcional)
+        description: "Por exemplo: PDF · A4"
+        type: string
+      - name: featured
+        label: Destaque
+        description: "Destaques aparecem primeiro na faixa de e-books do site principal."
+        type: boolean
+        default: false
+      - name: order
+        label: Ordem
+        description: "Número menor aparece primeiro."
+        type: number
+        default: 100
+      - name: body
+        label: Descrição longa
+        type: rich-text

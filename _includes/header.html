@@ -1,0 +1,17 @@
+{%- assign a = include.active -%}
+<header class="hdr" id="top">
+  <a class="logo" href="{{ '/' | relative_url }}" aria-label="E-books Através da Paisagem — início"><img src="{{ '/img/logo.png' | relative_url }}" width="488" height="256" alt="Através da Paisagem"></a>
+  <nav id="nav" class="nav" aria-label="Principal">
+    <a href="{{ '/' | relative_url }}"{% if a == 'home' %} class="on" aria-current="page"{% endif %}>E-books</a>
+    <a href="{{ '/#catalogo' | relative_url }}">Catálogo</a>
+    <a href="{{ '/#como-funciona' | relative_url }}">Como funciona</a>
+    <a href="{{ '/carrinho/' | relative_url }}"{% if a == 'cart' %} class="on" aria-current="page"{% endif %}>Carrinho</a>
+    <a href="{{ site.data.config.main_site }}">← Site principal</a>
+  </nav>
+  <span class="sp"></span>
+  <a class="backlink" href="{{ site.data.config.main_site }}">← Através da Paisagem</a>
+  <a class="cartbtn" href="{{ '/carrinho/' | relative_url }}" data-cartbtn aria-label="Carrinho, 0 itens"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 2.5h3.3l2.6 12.4h12l2-8.5H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><b data-cartcount data-n="0">0</b></a>
+  <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+    <svg viewBox="0 0 26 20" width="26" height="20" aria-hidden="true"><path d="M1 2h24M1 10h24M1 18h24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+  </button>
+</header>

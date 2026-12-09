@@ -1,0 +1,36 @@
+---
+layout: default
+nav: home
+hero: E-books
+hero_sub: Leituras bilíngues para aprender português
+title: E-books
+---
+{%- assign all = site.ebooks | sort: "order" -%}
+{%- assign cats = all | map: "category" | compact | uniq | sort -%}
+<div class="wrap page">
+<section id="catalogo" aria-labelledby="cat-t">
+  <div class="ihead"><h2 class="hf" id="cat-t">Catálogo</h2></div>
+  {% if all.size > 0 %}
+  <div class="tools">
+    <label class="search"><span class="sr">Buscar e-books</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Buscar por título, cidade ou tema" autocomplete="off"></label>
+    <div class="sortrow"><span id="count" role="status" aria-live="polite">{{ all.size }} e-books</span>
+      <label>Ordenar <select id="sort"><option value="featured">Destaques</option><option value="title">Título (A–Z)</option><option value="plo">Menor preço</option><option value="phi">Maior preço</option><option value="pages">Mais páginas</option></select></label></div>
+    <div class="chips" role="group" aria-label="Categorias"><button class="chip" type="button" data-cat="All" aria-pressed="true">Todos</button>{% for c in cats %}<button class="chip" type="button" data-cat="{{ c | escape }}" aria-pressed="false">{{ c }}</button>{% endfor %}</div>
+  </div>
+  <ul class="grid" id="grid">
+    {% for e in all %}{% include card.html e=e %}{% endfor %}
+  </ul>
+  <div class="empty" id="empty" hidden><h3 class="hf plain" style="font-size:34px">Nada encontrado</h3><p>Tente outra palavra ou limpe o filtro de categoria.</p><button class="ibtn" type="button" id="clear">Limpar filtros</button></div>
+  {% else %}
+  <div class="soonband"><h3 class="hf plain">Em breve</h3><p>Os primeiros e-books estão a caminho. Volte em breve para ver o catálogo.</p><p style="margin-top:16px"><a class="ibtn" href="{{ site.data.config.main_site }}">Voltar ao site <span class="arrow" aria-hidden="true"></span></a></p></div>
+  {% endif %}
+</section>
+<section class="how" id="como-funciona" aria-labelledby="how-t">
+  <div class="ihead"><h2 class="hf" id="how-t">Como funciona</h2></div>
+  <ol class="steps">
+    <li><b>Escolha seus e-books</b>Adicione ao carrinho os títulos que quiser.</li>
+    <li><b>Pague com PayPal ou Wise</b>Faça o pagamento, anexe o comprovante e envie o pedido.</li>
+    <li><b>Receba o link por e-mail</b>Depois que verificarmos o pagamento, enviamos o link do PDF para o seu e-mail.</li>
+  </ol>
+</section>
+</div>

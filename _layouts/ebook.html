@@ -1,0 +1,37 @@
+---
+layout: default
+---
+{%- assign pr = page.price | plus: 0 -%}
+{%- assign sl = page.slug | default: page.name -%}
+<div class="wrap page">
+<p class="crumb"><a href="{{ '/' | relative_url }}">E-books</a> › {{ page.category }}</p>
+<article class="prod">
+  <div class="prod-cover">{% if page.cover %}<img src="{{ page.cover | relative_url }}" width="600" height="800" alt="Capa do e-book {{ page.title | escape }}">{% else %}<div class="bk-ph">Capa em breve</div>{% endif %}</div>
+  <div>
+    <h1>{{ page.title }}</h1>
+    {% if page.subtitle %}<p class="prod-sub">{{ page.subtitle }}</p>{% endif %}
+    <div class="prod-meta">
+      {% if page.category %}<span class="tag">{{ page.category }}</span>{% endif %}
+      {% if page.pages %}<span class="tag">{{ page.pages }} páginas</span>{% endif %}
+      {% if page.format %}<span class="tag">{{ page.format }}</span>{% endif %}
+    </div>
+    <div class="prod-buy">
+      {% if pr > 0 %}
+        <div class="prod-price" data-price="{{ pr }}"></div>
+        <button class="ibtn ibtn-y" type="button" data-add="{{ sl }}" data-title="{{ page.title | escape }}">Adicionar ao carrinho</button>
+        <p class="note">E-book em PDF. O link para baixar chega por e-mail depois que verificarmos o pagamento.</p>
+      {% else %}
+        <div class="prod-price soon">Em breve</div>
+        <button class="ibtn" type="button" disabled>Em breve</button>
+        <p class="note">O preço ainda será definido. A compra é liberada assim que ele estiver no ar.</p>
+      {% endif %}
+    </div>
+    {% if page.short %}<p class="prod-short">{{ page.short }}</p>{% endif %}
+    <div class="prose">{{ content }}</div>
+  </div>
+</article>
+<section class="rel" id="relacionados" hidden aria-labelledby="rel-t" data-self="{{ sl }}" data-cat="{{ page.category | escape }}">
+  <div class="ihead"><h2 class="hf" id="rel-t">Veja também</h2></div>
+  <div class="grid" id="relgrid"></div>
+</section>
+</div>

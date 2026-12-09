@@ -1,0 +1,2 @@
+{%- comment -%}include.e = ebook document; outputs the numeric price or empty{%- endcomment -%}
+{%- assign pr = include.e.price | plus: 0 -%}{%- if pr > 0 -%}{{ pr }}{%- endif -%}

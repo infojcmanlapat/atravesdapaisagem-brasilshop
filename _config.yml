@@ -1,0 +1,33 @@
+# E-books Através da Paisagem — built by GitHub Pages (Jekyll) on every push to main.
+# Catalog: one Markdown file per ebook in _ebooks/ (edited with Pages CMS, see .pages.yml).
+# Shop settings (payment methods, QR images, currency, order email): _data/config.yml
+title: E-books — Através da Paisagem
+lang: pt-BR
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: false
+
+# Served from the custom domain (see CNAME).
+url: https://brasilshop.jcmsite.com
+baseurl: ""
+
+collections:
+  ebooks:
+    output: true
+    permalink: /e-book/:slug/
+
+defaults:
+  - scope: { path: "", type: ebooks }
+    values: { layout: ebook, nav: home }
+
+future: true
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
+  - tools
+  - mkcovers.py

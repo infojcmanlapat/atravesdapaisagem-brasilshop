@@ -1,0 +1,15 @@
+{%- assign e = include.e -%}
+{%- assign pr = e.price | plus: 0 -%}
+{%- assign sl = e.slug | default: e.name -%}
+<li class="bk" data-slug="{{ sl }}" data-t="{{ e.title | downcase | escape }}" data-cat="{{ e.category | escape }}" data-s="{{ e.title }} {{ e.subtitle }} {{ e.category }} {{ e.short }}" data-p="{% if pr > 0 %}{{ pr }}{% endif %}" data-pg="{{ e.pages | default: 0 }}" data-o="{{ e.order | default: 999 }}">
+  <a class="bk-cover" href="{{ e.url | relative_url }}" aria-label="{{ e.title | escape }}">
+    {% if e.cover %}<img src="{{ e.cover | relative_url }}" width="600" height="800" alt="Capa do e-book {{ e.title | escape }}" loading="lazy">{% else %}<span class="bk-ph">{{ e.title }}</span>{% endif %}
+    {% if e.featured %}<span class="bk-badge">Destaque</span>{% endif %}
+  </a>
+  <div class="bk-body">
+    {% if e.category %}<span class="bk-cat">{{ e.category }}</span>{% endif %}
+    <h3><a href="{{ e.url | relative_url }}">{{ e.title }}</a></h3>
+    {% if pr > 0 %}<p class="bk-price" data-price="{{ pr }}"></p>{% else %}<p class="bk-price soon">Em breve</p>{% endif %}
+    {% if pr > 0 %}<button class="ibtn ibtn-y" type="button" data-add="{{ sl }}" data-title="{{ e.title | escape }}">Adicionar</button>{% else %}<button class="ibtn" type="button" disabled>Em breve</button>{% endif %}
+  </div>
+</li>
